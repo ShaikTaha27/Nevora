@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: containe
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: dbcontaine
+    ports:
+      - "5433:5432"
+    volumes:
+      - containev:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: nevora-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+volumes:
+  containev:

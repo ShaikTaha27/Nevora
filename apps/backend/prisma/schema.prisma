@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  
+}
+
+model User{
+  id String @id @default(uuid())
+  email String @unique
+  passwordHash String
+
+  createdAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  workflows Workflow[]
+}
+
+model Workflow{
+  id String @id @default(uuid())
+  name String
+  description String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  nodes WorkflowNode[]
+  edges WorkflowEdge[]
+
+  execution Execution[]
+  webhooks Webhook[]
+  schedules WorkflowSchedule[]
+}
+
+model Webhook {
+  id String @id @default(uuid())
+  workflowId String
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+}
+
+model WorkflowSchedule {
+  id String @id @default(uuid())
+
+  workflowId String
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  cronExpression String
+  timezone String @default("UTC")
+
+  active Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model WorkflowNode {
+  id String @id @default(uuid())
+
+  workflowId String
+  workflow Workflow @relation(fields: [workflowId],references: [id],onDelete: Cascade)
+
+  type String
+  positionX Float
+  positionY Float
+  data Json
+}
+
+
+
+model WorkflowEdge{
+  id String @id @default(uuid())
+
+  workflowId String
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  sourceNodeId String
+  targetNodeId String
+
+  sourceHandle String?
+
+  createdAt DateTime @default(now())
+}
+
+model Execution {
+  id String @id @default(uuid())
+
+  workflowId String
+  workflow Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+
+  status String
+  input Json?
+  output Json?
+  error String?
+
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  durationMs Int?
+
+  nodeExecutions ExecutionNode[]
+}
+
+model ExecutionNode {
+  id          String   @id @default(uuid())
+
+  executionId String
+  execution   Execution @relation(fields: [executionId],references: [id],onDelete: Cascade)
+
+  nodeId      String
+  nodeType    String
+
+  status      String
+
+  input       Json?
+  output      Json?
+  error       String?
+
+  startedAt   DateTime @default(now())
+  finishedAt  DateTime?
+  durationMs  Int?
+}
