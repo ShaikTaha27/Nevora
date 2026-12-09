@@ -1,32 +1,118 @@
-
 @import "tailwindcss";
 
 :root {
-  --background: #0b0d10;
-  --foreground: #e8e9ed;
+  color-scheme: dark;
+
+  --background: #0b0e13;
+  --foreground: #edf0f5;
+
+  --surface: #111720;
+  --surface-raised: #161e29;
+  --surface-hover: #1b2531;
+
+  --border: #252e3a;
+  --border-subtle: #1c2530;
+
+  --text-primary: #edf0f5;
+  --text-secondary: #a0a9b7;
+  --text-muted: #707b8a;
+
+  --accent: #79a8df;
+  --accent-hover: #91b9e8;
+  --accent-subtle: rgba(121, 168, 223, 0.12);
+
+  --success: #79b9a5;
+  --danger: #df8585;
+  --warning: #d9b77c;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+* {
+  box-sizing: border-box;
+}
+
 html {
+  min-height: 100%;
   background: var(--background);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  margin: 0;
   min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(121, 168, 223, 0.28);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #303b49 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #303b49;
+  border-radius: 8px;
 }

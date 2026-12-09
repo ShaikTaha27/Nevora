@@ -1,0 +1,250 @@
+.palette {
+  position: absolute;
+  top: 5rem;
+  left: 1rem;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* Toggle */
+
+.toggle {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0.75rem;
+  background: rgb(21 27 37 / 95%);
+  color: #cbd5e1;
+  font-size: 1.125rem;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(24px);
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.toggle:hover {
+  border-color: rgb(56 189 248 / 40%);
+  background: #202b3a;
+  color: #7dd3fc;
+}
+
+.toggleIcon {
+  display: inline-block;
+  transition: transform 300ms ease;
+}
+
+.palette:hover .toggleIcon {
+  transform: rotate(45deg);
+}
+
+/* Panel */
+
+.panel {
+  width: 225px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 0.75rem;
+  background: rgb(17 21 29 / 95%);
+  color: #fff;
+  box-shadow: 0 25px 50px rgb(0 0 0 / 40%);
+  backdrop-filter: blur(32px);
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.panelOpen {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.panelClosed {
+  pointer-events: none;
+  transform: translateX(0.5rem);
+  opacity: 0;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+  padding: 0.75rem 1rem;
+}
+
+.brand {
+  color: #38bdf8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.title {
+  margin-top: 0.125rem;
+  color: #f1f5f9;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.count {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+/* Nodes section */
+
+.nodesSection {
+  padding: 0.625rem;
+}
+
+.sectionLabel {
+  margin-bottom: 0.5rem;
+  padding: 0 0.25rem;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.nodeList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nodeButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.nodeButton:hover {
+  border-color: rgb(255 255 255 / 7%);
+  background: rgb(255 255 255 / 4.5%);
+}
+
+.nodeButton:active {
+  transform: scale(0.98);
+}
+
+/* Node icons */
+
+.nodeIcon {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 200ms ease;
+}
+
+.emerald {
+  border-color: rgb(52 211 153 / 20%);
+  background: rgb(52 211 153 / 10%);
+  color: #34d399;
+}
+
+.nodeButton:hover .emerald {
+  background: rgb(52 211 153 / 20%);
+}
+
+.sky {
+  border-color: rgb(56 189 248 / 20%);
+  background: rgb(56 189 248 / 10%);
+  color: #38bdf8;
+}
+
+.nodeButton:hover .sky {
+  background: rgb(56 189 248 / 20%);
+}
+
+.amber {
+  border-color: rgb(251 191 36 / 20%);
+  background: rgb(251 191 36 / 10%);
+  color: #fbbf24;
+}
+
+.nodeButton:hover .amber {
+  background: rgb(251 191 36 / 20%);
+}
+
+.violet {
+  border-color: rgb(167 139 250 / 20%);
+  background: rgb(167 139 250 / 10%);
+  color: #a78bfa;
+}
+
+.nodeButton:hover .violet {
+  background: rgb(167 139 250 / 20%);
+}
+
+/* Node information */
+
+.nodeInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.nodeName {
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 200ms ease;
+}
+
+.nodeButton:hover .nodeName {
+  color: #fff;
+}
+
+.nodeDescription {
+  margin-top: 0.125rem;
+  color: #64748b;
+  font-size: 9px;
+}
+
+/* Add icon */
+
+.addIcon {
+  color: #64748b;
+  font-size: 0.75rem;
+  opacity: 0;
+  transform: translateX(0);
+  transition: all 200ms ease;
+}
+
+.nodeButton:hover .addIcon {
+  transform: translateX(0.125rem);
+  opacity: 1;
+}
+
+/* Footer */
+
+.footer {
+  border-top: 1px solid rgb(255 255 255 / 7%);
+  padding: 0.625rem 1rem;
+}
+
+.footer span {
+  color: #64748b;
+  font-size: 9px;
+}

@@ -1,0 +1,441 @@
+.workspace {
+  --editor-bg: #0b0e13;
+  --toolbar-bg: rgba(16, 21, 29, 0.95);
+  --panel-border: rgba(255, 255, 255, 0.07);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --success: #34d399;
+
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--editor-bg);
+  color: #fff;
+}
+
+/* --------------------------------
+   TOP TOOLBAR
+--------------------------------- */
+
+.toolbar {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  display: flex;
+  height: 68px;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 24px;
+
+  border-bottom: 1px solid var(--panel-border);
+  background: var(--toolbar-bg);
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.toolbarBrand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 20px;
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: inherit;
+  text-decoration: none;
+
+  transition: opacity 160ms ease;
+}
+
+.brandLink:hover {
+  opacity: 0.8;
+}
+
+.brandIcon {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--accent);
+}
+
+.brandName {
+  color: #f1f5f9;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.brandAccent {
+  color: var(--accent);
+}
+
+.toolbarDivider {
+  width: 1px;
+  height: 28px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.pageIdentity {
+  min-width: 0;
+}
+
+.pageTitle {
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.pageSubtitle {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* --------------------------------
+   TOOLBAR ACTIONS
+--------------------------------- */
+
+.toolbarActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workflowBadge {
+  display: flex;
+  max-width: 240px;
+  align-items: center;
+  gap: 9px;
+
+  padding: 9px 12px;
+
+  border: 1px solid var(--panel-border);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--success);
+
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.35);
+}
+
+.workflowLabel {
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.workflowId {
+  overflow: hidden;
+  color: #cbd5e1;
+  font-family: monospace;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbarButton {
+  padding: 9px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+
+  background: transparent;
+  color: #cbd5e1;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.toolbarButton:hover {
+  border-color: rgba(255, 255, 255, 0.17);
+  background: rgba(255, 255, 255, 0.055);
+  color: #f8fafc;
+}
+
+.toolbarButtonActive {
+  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.09);
+  color: var(--accent);
+}
+
+.runButton {
+  display: flex;
+  min-width: 140px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 17px;
+
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 11px;
+
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+
+  font-size: 11px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.runButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.runButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.runButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+
+  border: 2px solid rgba(52, 211, 153, 0.3);
+  border-top-color: var(--success);
+  border-radius: 50%;
+
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------
+   NODE PALETTE
+--------------------------------- */
+
+.nodePalette {
+  position: absolute;
+  z-index: 20;
+  top: 68px;
+  left: 0;
+}
+
+/* --------------------------------
+   BOTTOM STATUS BAR
+--------------------------------- */
+
+.statusBar {
+  position: absolute;
+  z-index: 10;
+  bottom: 16px;
+  left: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 10px 14px;
+
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+
+  background: rgba(17, 22, 30, 0.9);
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.statusGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusText {
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.statusDivider {
+  width: 1px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.statusMetric {
+  color: var(--text-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.addCallsMetric {
+  color: #fbbf24;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* --------------------------------
+   RESPONSIVE TOOLBAR
+--------------------------------- */
+
+@media (max-width: 900px) {
+  .toolbar {
+    padding: 0 16px;
+  }
+
+  .toolbarBrand {
+    gap: 12px;
+  }
+
+  .toolbarActions {
+    gap: 8px;
+  }
+
+  .workflowBadge {
+    display: none;
+  }
+
+  .toolbarButton {
+    padding: 9px 10px;
+  }
+
+  .runButton {
+    min-width: auto;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .toolbar {
+    height: 60px;
+    padding: 0 12px;
+  }
+
+  .brandIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brandName {
+    font-size: 16px;
+  }
+
+  .toolbarDivider,
+  .pageSubtitle {
+    display: none;
+  }
+
+  .pageTitle {
+    font-size: 11px;
+  }
+
+  .toolbarActions {
+    gap: 6px;
+  }
+
+  .toolbarButton {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .runButton {
+    gap: 6px;
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  .nodePalette {
+    top: 60px;
+  }
+
+  .statusBar {
+    bottom: 10px;
+    left: 10px;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .statusText,
+  .statusMetric,
+  .addCallsMetric {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .toolbarBrand {
+    gap: 8px;
+  }
+
+  .brandName {
+    font-size: 14px;
+  }
+
+  .pageTitle {
+    display: none;
+  }
+
+  .toolbarButton {
+    font-size: 9px;
+  }
+
+  .statusBar {
+    gap: 6px;
+  }
+
+  .addCallsMetric {
+    display: none;
+  }
+}

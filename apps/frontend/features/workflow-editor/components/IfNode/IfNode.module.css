@@ -1,0 +1,163 @@
+.node {
+  position: relative;
+  min-width: 230px;
+  overflow: visible;
+
+  background: #191722;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 0.75rem;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.node:hover {
+  border-color: rgba(167, 139, 250, 0.7);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.12);
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0.75rem 1rem;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.icon {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 0.5rem;
+}
+
+.heading {
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.subtitle {
+  margin-top: 0.125rem;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.badge {
+  margin-left: auto;
+  padding: 0.25rem 0.5rem;
+
+  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 0.375rem;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Content */
+
+.content {
+  padding: 1rem;
+}
+
+.label {
+  color: #f1f5f9;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.description {
+  margin-top: 0.25rem;
+
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Branches */
+
+.branches {
+  padding: 0.75rem 1rem;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.branchLabels,
+.branchIndicators {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.branchLabels {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.trueLabel {
+  color: #34d399;
+}
+
+.falseLabel {
+  color: #fb7185;
+}
+
+.branchIndicators {
+  margin-top: 0.5rem;
+}
+
+.trueIndicator,
+.falseIndicator {
+  width: 2rem;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.trueIndicator {
+  background: rgba(52, 211, 153, 0.6);
+}
+
+.falseIndicator {
+  background: rgba(251, 113, 133, 0.6);
+}
+
+/* React Flow Handles */
+
+.inputHandle,
+.trueHandle,
+.falseHandle {
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid #191722 !important;
+}
+
+.inputHandle {
+  background: #a78bfa !important;
+}
+
+.trueHandle {
+  background: #34d399 !important;
+}
+
+.falseHandle {
+  background: #fb7185 !important;
+}

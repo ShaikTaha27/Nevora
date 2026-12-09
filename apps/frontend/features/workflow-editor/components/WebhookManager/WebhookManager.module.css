@@ -1,0 +1,88 @@
+.panel {
+  position: fixed;
+  top: 5rem;
+  left: 300px;
+  z-index: 50;
+  width: 20rem;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(17, 22, 30, 0.95);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+}
+
+.heading {
+  margin-bottom: 16px;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.createButton,
+.copyButton {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(14, 165, 233, 0.15);
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 150ms ease;
+}
+
+.createButton:hover:not(:disabled),
+.copyButton:hover {
+  background: rgba(14, 165, 233, 0.25);
+}
+
+.createButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.webhookContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.urlContainer {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #0b0e13;
+}
+
+.urlLabel {
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.url {
+  overflow-wrap: anywhere;
+  color: #cbd5e1;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.successMessage {
+  color: #34d399;
+  font-size: 10px;
+}
+
+.errorMessage {
+  margin-top: 12px;
+  color: #f87171;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}

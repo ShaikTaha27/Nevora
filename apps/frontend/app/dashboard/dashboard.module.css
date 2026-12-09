@@ -1,0 +1,610 @@
+.dashboard {
+  --dashboard-bg: #0b0e13;
+  --dashboard-surface: #111720;
+  --dashboard-sidebar: #0e131b;
+  --dashboard-border: rgb(255 255 255 / 8%);
+  --dashboard-text: #eef1f5;
+  --dashboard-muted: #929ba9;
+  --dashboard-subtle: #788391;
+  --dashboard-accent: #719bd0;
+  --dashboard-accent-light: #91b8ed;
+  --dashboard-green: #78b9a3;
+
+  display: flex;
+  min-height: 100vh;
+  background: var(--dashboard-bg);
+  color: var(--dashboard-text);
+}
+
+/* Sidebar */
+
+.sidebar {
+  display: none;
+  width: 250px;
+  flex-shrink: 0;
+  flex-direction: column;
+  border-right: 1px solid rgb(255 255 255 / 7%);
+  background: var(--dashboard-sidebar);
+  padding: 28px 24px;
+}
+
+.logo {
+  width: fit-content;
+  color: var(--dashboard-text);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #6b9ee8;
+}
+
+.sidebarSection {
+  margin-top: 48px;
+}
+
+.sidebarLabel {
+  margin-bottom: 16px;
+  padding: 0 12px;
+  color: #596474;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.activeNav,
+.workflowsNav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.activeNav {
+  border: 1px solid rgb(113 155 208 / 15%);
+  background: rgb(113 155 208 / 9%);
+  color: #a9c8f0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.workflowsNav {
+  color: var(--dashboard-muted);
+}
+
+.navIcon {
+  font-size: 18px;
+}
+
+.navCount {
+  margin-left: auto;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 6%);
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+.workspaceStatus {
+  margin-top: auto;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+  background: #131a24;
+  padding: 16px;
+}
+
+.statusHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dashboard-green);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.statusHeading span,
+.sectionEyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dashboard-green);
+}
+
+.workspaceStatus p {
+  margin-top: 12px;
+  color: var(--dashboard-subtle);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Main content */
+
+.mainContent {
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar {
+  display: flex;
+  height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+  padding: 0 24px;
+}
+
+.topbar p {
+  color: var(--dashboard-subtle);
+  font-size: 12px;
+}
+
+.topbar p span {
+  padding: 0 6px;
+  color: #596474;
+}
+
+.websiteLink {
+  color: var(--dashboard-muted);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.websiteLink:hover {
+  color: white;
+}
+
+.contentContainer {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* Welcome section */
+
+.welcomeSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sectionEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--dashboard-green);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.sectionEyebrow span {
+  width: 6px;
+  height: 6px;
+}
+
+.welcomeSection h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.welcomeSection > div:first-child > p {
+  margin-top: 12px;
+  color: var(--dashboard-muted);
+  font-size: 14px;
+}
+
+.workflowCount {
+  color: var(--dashboard-subtle);
+  font-size: 14px;
+}
+
+.workflowCount span {
+  color: #a9c8f0;
+}
+
+/* Overview cards */
+
+.overviewCards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.overviewCard {
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+  background: var(--dashboard-surface);
+  padding: 24px;
+  transition: border-color 180ms ease;
+}
+
+.overviewCard:hover {
+  border-color: rgb(113 155 208 / 25%);
+}
+
+.cardHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardHeading p {
+  color: var(--dashboard-muted);
+  font-size: 12px;
+}
+
+.cardIcon,
+.activeIcon {
+  font-size: 19px;
+}
+
+.cardIcon {
+  color: var(--dashboard-accent-light);
+}
+
+.activeIcon {
+  color: var(--dashboard-green);
+}
+
+.cardValue,
+.activeValue {
+  margin-top: 20px;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.activeValue {
+  color: var(--dashboard-green);
+}
+
+.cardDescription {
+  margin-top: 8px;
+  color: #687483;
+  font-size: 12px;
+}
+
+/* Section headings */
+
+.createSection,
+.workflowSection {
+  margin-top: 48px;
+}
+
+.sectionHeading,
+.workflowSectionHeading {
+  margin-bottom: 20px;
+}
+
+.sectionHeading h2,
+.workflowSectionHeading h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sectionHeading p,
+.workflowSectionHeading p {
+  margin-top: 6px;
+  color: var(--dashboard-subtle);
+  font-size: 12px;
+}
+
+/* Create workflow */
+
+.createCard {
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 12px;
+  background: var(--dashboard-surface);
+  padding: 20px;
+}
+
+.createControls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.workflowInput {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 8px;
+  outline: none;
+  background: var(--dashboard-bg);
+  padding: 14px 16px;
+  color: white;
+  font-size: 14px;
+  transition: border-color 180ms ease;
+}
+
+.workflowInput::placeholder {
+  color: #596474;
+}
+
+.workflowInput:focus {
+  border-color: var(--dashboard-accent);
+}
+
+.createButton {
+  border: none;
+  border-radius: 8px;
+  background: #416fae;
+  padding: 14px 24px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.createButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #527fbd;
+}
+
+.createButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.errorMessage {
+  margin-top: 16px;
+  color: #d99a76;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Workflow list */
+
+.workflowSectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.totalBadge {
+  flex-shrink: 0;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 6px;
+  background: var(--dashboard-surface);
+  padding: 6px 12px;
+  color: var(--dashboard-muted);
+  font-size: 12px;
+}
+
+.loadingState {
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+  background: var(--dashboard-surface);
+  padding: 48px 24px;
+  color: var(--dashboard-subtle);
+  font-size: 14px;
+  text-align: center;
+}
+
+.emptyState {
+  border: 1px dashed rgb(255 255 255 / 13%);
+  border-radius: 12px;
+  background: rgb(17 23 32 / 60%);
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: 1px solid rgb(113 155 208 / 20%);
+  border-radius: 12px;
+  background: rgb(113 155 208 / 8%);
+  color: var(--dashboard-accent-light);
+  font-size: 24px;
+}
+
+.emptyState h3 {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.emptyState p {
+  max-width: 380px;
+  margin: 8px auto 0;
+  color: var(--dashboard-subtle);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Workflow cards */
+
+.workflowGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.workflowCard {
+  min-width: 0;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+  background: var(--dashboard-surface);
+  padding: 20px;
+  text-decoration: none;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease;
+}
+
+.workflowCard:hover {
+  transform: translateY(-4px);
+  border-color: rgb(113 155 208 / 40%);
+  background: #141d29;
+}
+
+.workflowCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.workflowIcon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(113 155 208 / 20%);
+  border-radius: 8px;
+  background: rgb(113 155 208 / 8%);
+  color: var(--dashboard-accent-light);
+  font-size: 20px;
+}
+
+.workflowArrow {
+  color: #596474;
+  font-size: 14px;
+  transition:
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.workflowCard:hover .workflowArrow {
+  transform: translate(3px, -3px);
+  color: var(--dashboard-accent-light);
+}
+
+.workflowCard h3 {
+  overflow: hidden;
+  margin-top: 24px;
+  color: #e6eaf0;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflowId {
+  overflow: hidden;
+  margin-top: 8px;
+  color: #687483;
+  font-family: monospace;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflowCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+  padding-top: 16px;
+}
+
+.workflowCardFooter span:first-child {
+  color: var(--dashboard-subtle);
+  font-size: 10px;
+}
+
+.workflowCardFooter span:last-child {
+  color: var(--dashboard-accent-light);
+  font-size: 12px;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 64px;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+  padding-top: 24px;
+}
+
+.footer p {
+  color: #596474;
+  font-size: 12px;
+}
+
+/* Responsive layout */
+
+@media (min-width: 640px) {
+  .topbar {
+    padding: 0 40px;
+  }
+
+  .contentContainer {
+    padding: 40px;
+  }
+
+  .welcomeSection {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .welcomeSection h1 {
+    font-size: 40px;
+  }
+
+  .overviewCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .createControls {
+    flex-direction: row;
+  }
+
+  .workflowGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflowInput {
+    flex: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    display: flex;
+  }
+}
+
+@media (min-width: 1280px) {
+  .workflowGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    height: 64px;
+  }
+
+  .contentContainer {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .welcomeSection h1 {
+    font-size: 29px;
+  }
+
+  .workflowSectionHeading {
+    align-items: flex-start;
+  }
+}

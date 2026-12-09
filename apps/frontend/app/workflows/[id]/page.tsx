@@ -11,22 +11,24 @@ import {
   Connection,
   EdgeChange,
   applyEdgeChanges,
-  NodeChange
+  NodeChange,
 } from 'reactflow';
 
 import 'reactflow/dist/style.css';
 
+import styles from './workflow.module.css';
+
 import { runWorkflow } from '@/features/execution/api';
 
-import { ExecutionDetail } from '@/features/workflow-editor/components/ExecutionDetails';
-import { NodePalette } from '@/features/workflow-editor/components/NodePalette';
-import { WorkflowCanvas } from '@/features/workflow-editor/components/workflowCanvas';
-import { PropertiesPanel } from '@/features/workflow-editor/components/PropertiesPanel';
-import { ScheduleManager } from '@/features/workflow-editor/components/ScheduleManager';
-import { WebhookManager } from '@/features/workflow-editor/components/WebhookManager';
+import { ExecutionDetail } from '@/features/workflow-editor/components/ExecutionDetails/ExecutionDetails';
+import { NodePalette } from '@/features/workflow-editor/components/NodePalette/NodePalette';
+import { WorkflowCanvas } from '@/features/workflow-editor/components/workflowCanvas/workflowCanvas';
+import { PropertiesPanel } from '@/features/workflow-editor/components/PropertiesPanel/PropertiesPanel';
+import { ScheduleManager } from '@/features/workflow-editor/components/ScheduleManager/ScheduleManager';
+import { WebhookManager } from '@/features/workflow-editor/components/WebhookManager/WebhookManager';
 
-import { ExecutionHistory } from '@/components/ExecutionHistory';
-import { QueueMonitor } from '@/components/QueueMonitor';
+import { ExecutionHistory } from '@/components/ExecutionHistory/ExecutionHistory';
+import { QueueMonitor } from '@/components/QueueMonitor/QueueMonitor';
 
 import {
   getWorkflowNodes,
@@ -39,7 +41,7 @@ import {
   getWorkflowEdges,
   createEdge,
   deleteEdge,
-  updateEdge
+  updateEdge,
 } from '@/features/edges/api';
 
 import { WorkflowNode } from '@/types/node';
@@ -60,7 +62,7 @@ export default function WorkflowPage() {
 
   const [showSchedules, setShowSchedules] = useState(false);
   const [showWebhooks, setShowWebhooks] = useState(false);
-  const[addNodeCalls, setAddNodeCalls] = useState(0)
+  const [addNodeCalls, setAddNodeCalls] = useState(0);
 
   // Load nodes
   async function loadNodes() {
@@ -108,13 +110,14 @@ export default function WorkflowPage() {
     }
   }
 
+  // Reconnect an existing edge
   async function onReconnect(
     oldEdge: Edge,
     newConnection: Connection,
   ) {
     if (!newConnection.source || !newConnection.target) return;
 
-    try{
+    try {
       await updateEdge(
         oldEdge.id,
         newConnection.source,
@@ -122,8 +125,8 @@ export default function WorkflowPage() {
         newConnection.sourceHandle ?? null,
       );
 
-      setEdges((currentEdges)=>
-        currentEdges.map((edge)=>
+      setEdges((currentEdges) =>
+        currentEdges.map((edge) =>
           edge.id === oldEdge.id
             ? {
                 ...edge,
@@ -131,11 +134,10 @@ export default function WorkflowPage() {
                 target: newConnection.target!,
                 sourceHandle: newConnection.sourceHandle ?? null,
                 targetHandle: newConnection.targetHandle ?? null,
-            }
-           : edge, 
-
+              }
+            : edge,
         ),
-      )
+      );
     } catch (error) {
       console.error('EDGE RECONNECTION FAILED:', error);
       await loadEdges();
@@ -157,7 +159,8 @@ export default function WorkflowPage() {
 
   // Add node
   async function handleAddNode(type: string, label: string) {
-    setAddNodeCalls((count)=>count+1);
+    setAddNodeCalls((count) => count + 1);
+
     try {
       await createNode(workflowId, type, label);
       await loadNodes();
@@ -225,18 +228,19 @@ export default function WorkflowPage() {
     }
   }
 
+  // Handle node changes
   function handleNodesChange(changes: NodeChange[]) {
-  onNodesChange(changes);
+    onNodesChange(changes);
 
-  for (const change of changes) {
-    if (change.type === 'remove') {
-      deleteNode(change.id).catch((error) => {
-        console.error('NODE DELETION FAILED:', error);
-        loadNodes();
-      });
+    for (const change of changes) {
+      if (change.type === 'remove') {
+        deleteNode(change.id).catch((error) => {
+          console.error('NODE DELETION FAILED:', error);
+          loadNodes();
+        });
+      }
     }
   }
-}
 
   // Update selected node label
   function handleLabelChange(newLabel: string) {
@@ -295,8 +299,7 @@ export default function WorkflowPage() {
   }, []);
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#0b0e13] text-white">
-
+    <main className={styles.workspace}>
       {/* WORKFLOW CANVAS */}
       <WorkflowCanvas
         nodes={nodes}
@@ -306,18 +309,14 @@ export default function WorkflowPage() {
         onConnect={onConnect}
         onNodeDragStop={onNodeDragStop}
         onNodeClick={(_, node) => setSelectedNode(node)}
-        onEdgeUpdate = {onReconnect}
+        onEdgeUpdate={onReconnect}
       />
 
       {/* TOP TOOLBAR */}
-      <header className="absolute left-0 right-0 top-0 z-40 flex h-[68px] items-center justify-between border-b border-white/[0.07] bg-[#10151d]/95 px-6 shadow-lg backdrop-blur-xl">
-
-        <div className="flex items-center gap-5">
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-2.5 transition hover:opacity-80"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sky-400">
+      <header className={styles.toolbar}>
+        <div className={styles.toolbarBrand}>
+          <Link href="/dashboard" className={styles.brandLink}>
+            <div className={styles.brandIcon}>
               <svg
                 width="21"
                 height="21"
@@ -332,52 +331,51 @@ export default function WorkflowPage() {
               </svg>
             </div>
 
-            <span className="text-lg font-bold tracking-tight text-slate-100">
-              nevora<span className="text-sky-400">.</span>
+            <span className={styles.brandName}>
+              nevora<span className={styles.brandAccent}>.</span>
             </span>
           </Link>
 
-          <div className="h-7 w-px bg-white/[0.09]" />
+          <div className={styles.toolbarDivider} />
 
-          <div>
-            <p className="text-sm font-semibold text-slate-200">
-              Workflow Editor
-            </p>
-            <p className="mt-0.5 text-[10px] text-slate-500">
+          <div className={styles.pageIdentity}>
+            <p className={styles.pageTitle}>Workflow Editor</p>
+            <p className={styles.pageSubtitle}>
               Visual automation workspace
             </p>
           </div>
         </div>
 
         {/* WORKFLOW ACTIONS */}
-        <div className="flex items-center gap-4">
-
-          <div className="hidden items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2 sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="text-[10px] font-medium text-slate-400">
-              WORKFLOW
-            </span>
-            <span className="max-w-[150px] truncate font-mono text-[10px] text-slate-300">
-              {workflowId}
-            </span>
+        <div className={styles.toolbarActions}>
+          <div className={styles.workflowBadge}>
+            <span className={styles.statusDot} />
+            <span className={styles.workflowLabel}>WORKFLOW</span>
+            <span className={styles.workflowId}>{workflowId}</span>
           </div>
 
           <button
+            type="button"
             onClick={() => {
               setShowSchedules(!showSchedules);
               setShowWebhooks(false);
             }}
-            className="rounded-lg border border-white/10 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/5"
+            className={`${styles.toolbarButton} ${
+              showSchedules ? styles.toolbarButtonActive : ''
+            }`}
           >
             {showSchedules ? 'Close Schedules' : 'Schedules'}
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setShowWebhooks(!showWebhooks);
               setShowSchedules(false);
             }}
-            className="rounded-lg border border-white/10 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/5"
+            className={`${styles.toolbarButton} ${
+              showWebhooks ? styles.toolbarButtonActive : ''
+            }`}
           >
             {showWebhooks ? 'Close Webhooks' : 'Webhooks'}
           </button>
@@ -386,10 +384,10 @@ export default function WorkflowPage() {
             type="button"
             onClick={handleRunWorkflow}
             disabled={isRunning}
-            className="group flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-5 py-2.5 text-xs font-bold text-emerald-400 transition hover:border-emerald-400/50 hover:bg-emerald-500/15 disabled:cursor-not-allowed disabled:opacity-50"
+            className={styles.runButton}
           >
             {isRunning ? (
-              <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-emerald-400/30 border-t-emerald-400" />
+              <span className={styles.spinner} />
             ) : (
               <svg
                 width="15"
@@ -407,7 +405,7 @@ export default function WorkflowPage() {
       </header>
 
       {/* NODE LIBRARY */}
-      <div className="absolute left-0 top-[68px] z-20">
+      <div className={styles.nodePalette}>
         <NodePalette
           onAddTrigger={() => handleAddNode('trigger', 'Manual trigger')}
           onAddHttp={() => handleAddNode('http', 'HTTP Request')}
@@ -452,32 +450,29 @@ export default function WorkflowPage() {
       )}
 
       {/* BOTTOM STATUS BAR */}
-      <div className="absolute bottom-4 left-4 z-10 flex items-center gap-3 rounded-xl border border-white/[0.07] bg-[#11161e]/90 px-4 py-2.5 shadow-xl backdrop-blur-xl">
-        <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          <span className="text-[10px] font-semibold text-slate-400">
-            WORKSPACE READY
-          </span>
+      <div className={styles.statusBar}>
+        <div className={styles.statusGroup}>
+          <span className={styles.statusDot} />
+          <span className={styles.statusText}>WORKSPACE READY</span>
         </div>
 
-        <div className="h-3 w-px bg-white/10" />
+        <div className={styles.statusDivider} />
 
-        <span className="text-[10px] text-slate-500">
+        <span className={styles.statusMetric}>
           {nodes.length} nodes
         </span>
 
-        <span className="text-[10px] text-amber-400">
+        <span className={styles.addCallsMetric}>
           Add calls: {addNodeCalls}
         </span>
 
-        <span className="text-[10px] text-slate-500">
+        <span className={styles.statusMetric}>
           {edges.length} connections
         </span>
       </div>
 
       {/* QUEUE MONITOR */}
       <QueueMonitor />
-
-    </div>
+    </main>
   );
 }
