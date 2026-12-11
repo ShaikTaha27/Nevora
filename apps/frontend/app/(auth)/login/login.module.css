@@ -1,9 +1,9 @@
 .page {
-  --login-background: #0b0e13;
-  --login-foreground: #eef1f5;
-  --login-muted: #929ba9;
-  --login-accent: #719bd0;
-  --login-accent-light: #91b8ed;
+  --login-background: #0b0d10;
+  --login-foreground: #f0f1f4;
+  --login-muted: #9299a5;
+  --login-accent: #7198f5;
+  --login-accent-light: #a3b9df;
 
   position: relative;
   display: flex;
@@ -18,22 +18,22 @@
 .backgroundGlowLeft,
 .backgroundGlowRight {
   position: absolute;
-  width: 500px;
-  height: 500px;
+  width: 600px;
+  height: 600px;
   border-radius: 50%;
-  background: rgb(65 111 174 / 10%);
-  filter: blur(130px);
+  background: rgba(57, 91, 151, 0.18);
+  filter: blur(150px);
   pointer-events: none;
 }
 
 .backgroundGlowLeft {
-  top: -160px;
-  left: -160px;
+  top: -240px;
+  left: -220px;
 }
 
 .backgroundGlowRight {
-  right: -160px;
-  bottom: -160px;
+  right: -260px;
+  bottom: -280px;
 }
 
 /* Branding panel */
@@ -45,8 +45,15 @@
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  border-right: 1px solid rgb(255 255 255 / 7%);
+  border-right: 1px solid rgba(255,255,255,.07);
   padding: 48px;
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(57, 91, 151, 0.22),
+      transparent 65%
+    ),
+    #0d1013;
 }
 
 .logo,
@@ -57,13 +64,13 @@
   color: var(--login-foreground);
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.8px;
+  letter-spacing: -1.2px;
   text-decoration: none;
 }
 
 .logo span,
 .mobileLogo span {
-  color: #6b9ee8;
+  color: var(--login-foreground);
 }
 
 .brandContent {
@@ -77,34 +84,36 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 24px;
-  color: var(--login-accent-light);
-  font-size: 12px;
-  letter-spacing: 0.25em;
+  color: #8299c6;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.3px;
 }
 
 .eyebrow span {
   width: 40px;
   height: 1px;
-  background: var(--login-accent);
+  background: #7198f5;
 }
 
 .brandContent h1 {
-  font-size: 48px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -1.5px;
+  font-size: clamp(42px, 4vw, 58px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -3px;
+  color: #f1f2f5;
 }
 
 .brandContent h1 span {
-  color: #7da6d8;
+  color: inherit;
 }
 
 .brandContent p {
   max-width: 400px;
   margin-top: 28px;
   color: var(--login-muted);
-  font-size: 16px;
-  line-height: 2;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .brandSymbol {
@@ -112,7 +121,7 @@
   top: 50%;
   right: -100px;
   transform: translateY(-50%);
-  opacity: 0.4;
+  opacity: 0.2;
   pointer-events: none;
 }
 
@@ -124,20 +133,28 @@
 .copyright {
   position: relative;
   z-index: 2;
-  color: #66717f;
-  font-size: 12px;
+  color: #747d8b;
+  font-size: 11px;
 }
 
 /* Login panel */
 
 .loginPanel {
   position: relative;
+  z-index: 1;
   display: flex;
   width: 100%;
   min-height: 100vh;
   align-items: center;
   justify-content: center;
   padding: 64px 24px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(57, 91, 151, 0.12),
+      transparent 60%
+    ),
+    #0b0d10;
 }
 
 .loginContainer {
@@ -158,34 +175,36 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 20px;
-  border: 1px solid rgb(113 155 208 / 20%);
+  margin-bottom: 22px;
+  border: 1px solid rgba(113,152,245,.18);
   border-radius: 999px;
-  background: rgb(113 155 208 / 7%);
-  padding: 6px 12px;
-  color: var(--login-accent-light);
-  font-size: 10px;
-  letter-spacing: 0.15em;
+  background: rgba(113,152,245,.06);
+  padding: 7px 12px;
+  color: #a3b9df;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
 }
 
 .welcomeBadge span {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #78b9a3;
+  background: #69c69a;
 }
 
 .heading h2 {
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.8px;
+  color: #f1f2f5;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -1.3px;
 }
 
 .heading p {
-  margin-top: 12px;
+  margin-top: 13px;
   color: var(--login-muted);
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 /* Form */
@@ -199,50 +218,57 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .field label {
   color: #c4cbd5;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .field input {
   width: 100%;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 7px;
   outline: none;
-  background: #131a24;
-  padding: 14px 16px;
+  background: #11151b;
+  padding: 15px 16px;
   color: white;
-  font-size: 14px;
+  font-size: 13px;
   transition:
     border-color 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 180ms ease,
+    background 180ms ease;
 }
 
 .field input::placeholder {
   color: #596474;
 }
 
+.field input:hover {
+  border-color: rgba(255,255,255,.17);
+}
+
 .field input:focus {
-  border-color: var(--login-accent);
-  box-shadow: 0 0 0 3px rgb(113 155 208 / 10%);
+  border-color: rgba(113,152,245,.65);
+  background: #131922;
+  box-shadow: 0 0 0 3px rgba(113,152,245,.09);
 }
 
 .submitButton {
   display: flex;
   width: 100%;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 8px;
   border: none;
-  border-radius: 8px;
-  background: #416fae;
+  border-radius: 7px;
+  background: #edf0f5;
   padding: 14px;
-  color: white;
-  font-size: 14px;
+  color: #111318;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -252,8 +278,8 @@
 }
 
 .submitButton:hover:not(:disabled) {
-  transform: translateY(-1px);
-  background: #527fbd;
+  transform: translateY(-2px);
+  background: #fff;
 }
 
 .submitButton:disabled {
@@ -264,19 +290,19 @@
 /* Register section */
 
 .registerSection {
-  margin-top: 32px;
-  border-top: 1px solid rgb(255 255 255 / 8%);
-  padding-top: 28px;
+  margin-top: 34px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 27px;
   text-align: center;
 }
 
 .registerSection p {
   color: var(--login-muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .registerSection a {
-  color: var(--login-accent-light);
+  color: #a3b9df;
   font-weight: 500;
   text-decoration: none;
   transition: color 180ms ease;
@@ -289,8 +315,8 @@
 .footer {
   margin-top: 48px;
   color: #596474;
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 9px;
+  letter-spacing: 1.5px;
   text-align: center;
 }
 
@@ -303,6 +329,13 @@
 
   .loginPanel {
     width: 50%;
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(57, 91, 151, 0.08),
+        transparent 65%
+      ),
+      #0b0d10;
   }
 
   .mobileLogo {
@@ -316,7 +349,7 @@
   }
 
   .heading h2 {
-    font-size: 27px;
+    font-size: 29px;
   }
 
   .footer {

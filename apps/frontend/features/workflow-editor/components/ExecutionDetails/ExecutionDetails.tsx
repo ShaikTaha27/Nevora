@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { getExecution } from '@/features/execution/api';
 import { Execution } from '@/types/execution';
-import styles from './ExecutionDetail.module.css';
+import styles from './ExecutionDetails.module.css';
 
 interface ExecutionDetailProps {
   workflowId: string;

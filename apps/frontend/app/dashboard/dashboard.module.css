@@ -1,13 +1,13 @@
 .dashboard {
-  --dashboard-bg: #0b0e13;
-  --dashboard-surface: #111720;
-  --dashboard-sidebar: #0e131b;
-  --dashboard-border: rgb(255 255 255 / 8%);
-  --dashboard-text: #eef1f5;
-  --dashboard-muted: #929ba9;
-  --dashboard-subtle: #788391;
-  --dashboard-accent: #719bd0;
-  --dashboard-accent-light: #91b8ed;
+  --dashboard-bg: #0b0d10;
+  --dashboard-surface: #11151b;
+  --dashboard-sidebar: #0d1014;
+  --dashboard-border: rgba(255, 255, 255, 0.08);
+  --dashboard-text: #f0f1f4;
+  --dashboard-muted: #9299a5;
+  --dashboard-subtle: #78818e;
+  --dashboard-accent: #7198f5;
+  --dashboard-accent-light: #a3b9df;
   --dashboard-green: #78b9a3;
 
   display: flex;
@@ -23,7 +23,7 @@
   width: 250px;
   flex-shrink: 0;
   flex-direction: column;
-  border-right: 1px solid rgb(255 255 255 / 7%);
+  border-right: 1px solid var(--dashboard-border);
   background: var(--dashboard-sidebar);
   padding: 28px 24px;
 }
@@ -33,12 +33,12 @@
   color: var(--dashboard-text);
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.8px;
+  letter-spacing: -1.2px;
   text-decoration: none;
 }
 
 .logo span {
-  color: #6b9ee8;
+  color: inherit;
 }
 
 .sidebarSection {
@@ -48,7 +48,7 @@
 .sidebarLabel {
   margin-bottom: 16px;
   padding: 0 12px;
-  color: #596474;
+  color: #626b78;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -59,15 +59,15 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  border-radius: 8px;
-  padding: 12px 16px;
-  font-size: 14px;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13px;
 }
 
 .activeNav {
-  border: 1px solid rgb(113 155 208 / 15%);
-  background: rgb(113 155 208 / 9%);
-  color: #a9c8f0;
+  border: 1px solid rgba(113, 152, 245, 0.16);
+  background: rgba(113, 152, 245, 0.07);
+  color: #a3b9df;
   font-weight: 500;
   text-decoration: none;
 }
@@ -77,22 +77,23 @@
 }
 
 .navIcon {
-  font-size: 18px;
+  font-size: 17px;
 }
 
 .navCount {
   margin-left: auto;
-  border-radius: 5px;
-  background: rgb(255 255 255 / 6%);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
   padding: 2px 8px;
+  color: var(--dashboard-muted);
   font-size: 10px;
 }
 
 .workspaceStatus {
   margin-top: auto;
   border: 1px solid var(--dashboard-border);
-  border-radius: 12px;
-  background: #131a24;
+  border-radius: 8px;
+  background: #11151b;
   padding: 16px;
 }
 
@@ -132,7 +133,7 @@
   height: 76px;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgb(255 255 255 / 7%);
+  border-bottom: 1px solid var(--dashboard-border);
   padding: 0 24px;
 }
 
@@ -143,7 +144,7 @@
 
 .topbar p span {
   padding: 0 6px;
-  color: #596474;
+  color: #626b78;
 }
 
 .websiteLink {
@@ -190,24 +191,26 @@
 }
 
 .welcomeSection h1 {
+  color: #f1f2f5;
   font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -1px;
+  font-weight: 500;
+  letter-spacing: -1.5px;
 }
 
 .welcomeSection > div:first-child > p {
   margin-top: 12px;
   color: var(--dashboard-muted);
   font-size: 14px;
+  line-height: 1.7;
 }
 
 .workflowCount {
   color: var(--dashboard-subtle);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .workflowCount span {
-  color: #a9c8f0;
+  color: var(--dashboard-accent-light);
 }
 
 /* Overview cards */
@@ -215,20 +218,20 @@
 .overviewCards {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 14px;
   margin-top: 40px;
 }
 
 .overviewCard {
   border: 1px solid var(--dashboard-border);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--dashboard-surface);
-  padding: 24px;
+  padding: 22px;
   transition: border-color 180ms ease;
 }
 
 .overviewCard:hover {
-  border-color: rgb(113 155 208 / 25%);
+  border-color: rgba(113, 152, 245, 0.25);
 }
 
 .cardHeading {
@@ -244,7 +247,7 @@
 
 .cardIcon,
 .activeIcon {
-  font-size: 19px;
+  font-size: 18px;
 }
 
 .cardIcon {
@@ -259,7 +262,8 @@
 .activeValue {
   margin-top: 20px;
   font-size: 30px;
-  font-weight: 600;
+  font-weight: 550;
+  letter-spacing: -1px;
 }
 
 .activeValue {
@@ -268,7 +272,7 @@
 
 .cardDescription {
   margin-top: 8px;
-  color: #687483;
+  color: #737d8a;
   font-size: 12px;
 }
 
@@ -286,8 +290,10 @@
 
 .sectionHeading h2,
 .workflowSectionHeading h2 {
-  font-size: 18px;
-  font-weight: 600;
+  color: #e9ebef;
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.3px;
 }
 
 .sectionHeading p,
@@ -300,8 +306,8 @@
 /* Create workflow */
 
 .createCard {
-  border: 1px solid rgb(255 255 255 / 9%);
-  border-radius: 12px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 8px;
   background: var(--dashboard-surface);
   padding: 20px;
 }
@@ -309,37 +315,41 @@
 .createControls {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .workflowInput {
   width: 100%;
   min-width: 0;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
   outline: none;
-  background: var(--dashboard-bg);
+  background: #0b0d10;
   padding: 14px 16px;
   color: white;
-  font-size: 14px;
+  font-size: 13px;
   transition: border-color 180ms ease;
 }
 
 .workflowInput::placeholder {
-  color: #596474;
+  color: #626b78;
+}
+
+.workflowInput:hover {
+  border-color: rgba(255, 255, 255, 0.17);
 }
 
 .workflowInput:focus {
-  border-color: var(--dashboard-accent);
+  border-color: rgba(113, 152, 245, 0.65);
 }
 
 .createButton {
-  border: none;
-  border-radius: 8px;
-  background: #416fae;
+  border: 1px solid #edf0f5;
+  border-radius: 6px;
+  background: #edf0f5;
   padding: 14px 24px;
-  color: white;
-  font-size: 14px;
+  color: #111318;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -350,7 +360,7 @@
 
 .createButton:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: #527fbd;
+  background: white;
 }
 
 .createButton:disabled {
@@ -377,56 +387,56 @@
 .totalBadge {
   flex-shrink: 0;
   border: 1px solid var(--dashboard-border);
-  border-radius: 6px;
+  border-radius: 5px;
   background: var(--dashboard-surface);
   padding: 6px 12px;
   color: var(--dashboard-muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .loadingState {
   border: 1px solid var(--dashboard-border);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--dashboard-surface);
   padding: 48px 24px;
   color: var(--dashboard-subtle);
-  font-size: 14px;
+  font-size: 13px;
   text-align: center;
 }
 
 .emptyState {
-  border: 1px dashed rgb(255 255 255 / 13%);
-  border-radius: 12px;
-  background: rgb(17 23 32 / 60%);
+  border: 1px dashed rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  background: rgba(17, 21, 27, 0.6);
   padding: 64px 24px;
   text-align: center;
 }
 
 .emptyIcon {
   display: flex;
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  border: 1px solid rgb(113 155 208 / 20%);
-  border-radius: 12px;
-  background: rgb(113 155 208 / 8%);
+  border: 1px solid rgba(113, 152, 245, 0.2);
+  border-radius: 8px;
+  background: rgba(113, 152, 245, 0.06);
   color: var(--dashboard-accent-light);
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .emptyState h3 {
   margin-top: 24px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 550;
 }
 
 .emptyState p {
   max-width: 380px;
   margin: 8px auto 0;
   color: var(--dashboard-subtle);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -435,26 +445,26 @@
 .workflowGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .workflowCard {
   min-width: 0;
   border: 1px solid var(--dashboard-border);
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--dashboard-surface);
   padding: 20px;
   text-decoration: none;
   transition:
-    transform 250ms ease,
-    border-color 250ms ease,
-    background 250ms ease;
+    transform 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease;
 }
 
 .workflowCard:hover {
-  transform: translateY(-4px);
-  border-color: rgb(113 155 208 / 40%);
-  background: #141d29;
+  transform: translateY(-3px);
+  border-color: rgba(113, 152, 245, 0.35);
+  background: #141922;
 }
 
 .workflowCardTop {
@@ -465,19 +475,19 @@
 
 .workflowIcon {
   display: flex;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(113 155 208 / 20%);
-  border-radius: 8px;
-  background: rgb(113 155 208 / 8%);
+  border: 1px solid rgba(113, 152, 245, 0.2);
+  border-radius: 7px;
+  background: rgba(113, 152, 245, 0.06);
   color: var(--dashboard-accent-light);
-  font-size: 20px;
+  font-size: 19px;
 }
 
 .workflowArrow {
-  color: #596474;
+  color: #626b78;
   font-size: 14px;
   transition:
     color 200ms ease,
@@ -494,7 +504,7 @@
   margin-top: 24px;
   color: #e6eaf0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 550;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -502,7 +512,7 @@
 .workflowId {
   overflow: hidden;
   margin-top: 8px;
-  color: #687483;
+  color: #737d8a;
   font-family: monospace;
   font-size: 10px;
   text-overflow: ellipsis;
@@ -514,7 +524,7 @@
   align-items: center;
   justify-content: space-between;
   margin-top: 24px;
-  border-top: 1px solid rgb(255 255 255 / 7%);
+  border-top: 1px solid var(--dashboard-border);
   padding-top: 16px;
 }
 
@@ -532,13 +542,13 @@
 
 .footer {
   margin-top: 64px;
-  border-top: 1px solid rgb(255 255 255 / 7%);
+  border-top: 1px solid var(--dashboard-border);
   padding-top: 24px;
 }
 
 .footer p {
-  color: #596474;
-  font-size: 12px;
+  color: #626b78;
+  font-size: 11px;
 }
 
 /* Responsive layout */

@@ -1,12 +1,12 @@
 .workspace {
-  --editor-bg: #0b0e13;
-  --toolbar-bg: rgba(16, 21, 29, 0.95);
-  --panel-border: rgba(255, 255, 255, 0.07);
-  --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent: #38bdf8;
-  --success: #34d399;
+  --editor-bg: #0b0d10;
+  --toolbar-bg: #0d1014;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f0f1f4;
+  --text-secondary: #9299a5;
+  --text-muted: #626b78;
+  --accent: #7198f5;
+  --success: #78b9a3;
 
   position: relative;
   width: 100vw;
@@ -16,9 +16,7 @@
   color: #fff;
 }
 
-/* --------------------------------
-   TOP TOOLBAR
---------------------------------- */
+/* Top toolbar */
 
 .toolbar {
   position: absolute;
@@ -26,20 +24,13 @@
   top: 0;
   right: 0;
   left: 0;
-
   display: flex;
   height: 68px;
   align-items: center;
   justify-content: space-between;
-
   padding: 0 24px;
-
   border-bottom: 1px solid var(--panel-border);
   background: var(--toolbar-bg);
-
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
 
 .toolbarBrand {
@@ -53,10 +44,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-
   color: inherit;
   text-decoration: none;
-
   transition: opacity 160ms ease;
 }
 
@@ -71,23 +60,21 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  border-radius: 12px;
-
-  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(113, 152, 245, 0.2);
+  border-radius: 8px;
+  background: rgba(113, 152, 245, 0.07);
   color: var(--accent);
 }
 
 .brandName {
-  color: #f1f5f9;
+  color: #f1f2f5;
   font-size: 18px;
-  font-weight: 750;
-  letter-spacing: -0.7px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
 }
 
 .brandAccent {
-  color: var(--accent);
+  color: inherit;
 }
 
 .toolbarDivider {
@@ -102,9 +89,9 @@
 }
 
 .pageTitle {
-  color: #e2e8f0;
+  color: #e2e5eb;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -115,14 +102,12 @@
   line-height: 1.4;
 }
 
-/* --------------------------------
-   TOOLBAR ACTIONS
---------------------------------- */
+/* Toolbar actions */
 
 .toolbarActions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .workflowBadge {
@@ -130,36 +115,30 @@
   max-width: 240px;
   align-items: center;
   gap: 9px;
-
   padding: 9px 12px;
-
   border: 1px solid var(--panel-border);
-  border-radius: 9px;
-
-  background: rgba(255, 255, 255, 0.025);
+  border-radius: 6px;
+  background: #11151b;
 }
 
 .statusDot {
   width: 6px;
   height: 6px;
   flex-shrink: 0;
-
   border-radius: 50%;
   background: var(--success);
-
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.35);
 }
 
 .workflowLabel {
   color: var(--text-muted);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 650;
   letter-spacing: 0.7px;
 }
 
 .workflowId {
   overflow: hidden;
-  color: #cbd5e1;
+  color: #cbd0d9;
   font-family: monospace;
   font-size: 10px;
   text-overflow: ellipsis;
@@ -168,18 +147,13 @@
 
 .toolbarButton {
   padding: 9px 14px;
-
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 9px;
-
+  border-radius: 6px;
   background: transparent;
-  color: #cbd5e1;
-
+  color: #cbd0d9;
   font-size: 11px;
-  font-weight: 600;
-
+  font-weight: 550;
   cursor: pointer;
-
   transition:
     background 160ms ease,
     border-color 160ms ease,
@@ -187,14 +161,14 @@
 }
 
 .toolbarButton:hover {
-  border-color: rgba(255, 255, 255, 0.17);
-  background: rgba(255, 255, 255, 0.055);
-  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
 }
 
 .toolbarButtonActive {
-  border-color: rgba(56, 189, 248, 0.3);
-  background: rgba(56, 189, 248, 0.09);
+  border-color: rgba(113, 152, 245, 0.3);
+  background: rgba(113, 152, 245, 0.08);
   color: var(--accent);
 }
 
@@ -204,20 +178,14 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-
   padding: 11px 17px;
-
-  border: 1px solid rgba(52, 211, 153, 0.25);
-  border-radius: 11px;
-
-  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(120, 185, 163, 0.25);
+  border-radius: 6px;
+  background: rgba(120, 185, 163, 0.08);
   color: var(--success);
-
   font-size: 11px;
-  font-weight: 750;
-
+  font-weight: 650;
   cursor: pointer;
-
   transition:
     background 160ms ease,
     border-color 160ms ease,
@@ -226,8 +194,8 @@
 
 .runButton:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: rgba(52, 211, 153, 0.5);
-  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(120, 185, 163, 0.45);
+  background: rgba(120, 185, 163, 0.14);
 }
 
 .runButton:active:not(:disabled) {
@@ -242,11 +210,9 @@
 .spinner {
   width: 14px;
   height: 14px;
-
-  border: 2px solid rgba(52, 211, 153, 0.3);
+  border: 2px solid rgba(120, 185, 163, 0.3);
   border-top-color: var(--success);
   border-radius: 50%;
-
   animation: spin 700ms linear infinite;
 }
 
@@ -256,9 +222,7 @@
   }
 }
 
-/* --------------------------------
-   NODE PALETTE
---------------------------------- */
+/* Node palette */
 
 .nodePalette {
   position: absolute;
@@ -267,31 +231,20 @@
   left: 0;
 }
 
-/* --------------------------------
-   BOTTOM STATUS BAR
---------------------------------- */
+/* Bottom status bar */
 
 .statusBar {
   position: absolute;
   z-index: 10;
   bottom: 16px;
   left: 16px;
-
   display: flex;
   align-items: center;
   gap: 13px;
-
   padding: 10px 14px;
-
   border: 1px solid var(--panel-border);
-  border-radius: 12px;
-
-  background: rgba(17, 22, 30, 0.9);
-
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border-radius: 7px;
+  background: #11151b;
 }
 
 .statusGroup {
@@ -303,7 +256,7 @@
 .statusText {
   color: var(--text-secondary);
   font-size: 9px;
-  font-weight: 750;
+  font-weight: 650;
   letter-spacing: 0.4px;
   white-space: nowrap;
 }
@@ -321,14 +274,12 @@
 }
 
 .addCallsMetric {
-  color: #fbbf24;
+  color: #d8b66f;
   font-size: 10px;
   white-space: nowrap;
 }
 
-/* --------------------------------
-   RESPONSIVE TOOLBAR
---------------------------------- */
+/* Responsive toolbar */
 
 @media (max-width: 900px) {
   .toolbar {

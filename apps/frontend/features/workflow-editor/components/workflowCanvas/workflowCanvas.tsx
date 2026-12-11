@@ -12,7 +12,7 @@ import ReactFlow, {
 } from 'reactflow';
 
 import 'reactflow/dist/style.css';
-import styles from './WorkflowCanvas.module.css';
+import styles from './workflowCanvas.module.css';
 
 import { nodeTypes } from '../../types/node-types';
 
@@ -135,3 +135,4 @@ export function WorkflowCanvas({
     </div>
   );
 }
+
