@@ -12,6 +12,7 @@ import { ExecutionModule } from './execution/execution.module';
 import { WebhookModule } from './webhooks/webhooks.module';
 import {BullModule} from '@nestjs/bullmq'
 import { SchedulingModule } from './scheduling/scheduling.module';
+import {AiModule} from './ai/ai.module';
 
 @Module({
   imports: [ConfigModule.forRoot({isGlobal:true}),
@@ -23,7 +24,7 @@ import { SchedulingModule } from './scheduling/scheduling.module';
       },
     }),
     
-    PrismaModule, UsersModule, AuthModule, WorkflowsModule, WorkflowNodesModule, WorkflowEdgesModule, ExecutionModule, WebhookModule, SchedulingModule],
+    PrismaModule, UsersModule, AuthModule, WorkflowsModule, WorkflowNodesModule, WorkflowEdgesModule, ExecutionModule, AiModule, WebhookModule, SchedulingModule],
   controllers: [AppController],
   providers: [AppService],
 })

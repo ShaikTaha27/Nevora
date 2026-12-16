@@ -273,6 +273,24 @@ export default function WorkflowPage() {
     );
   }
 
+  function handleNodeDataChange(data: Record<string, any>) {
+      if (!selectedNode) return;
+
+      setNodes((current) =>
+        current.map((node) =>
+          node.id === selectedNode.id
+            ? { ...node, data: { ...node.data, ...data } }
+            : node,
+        ),
+      );
+
+  setSelectedNode((current) =>
+    current
+      ? { ...current, data: { ...current.data, ...data } }
+      : null,
+  );
+}
+
   // Run workflow
   async function handleRunWorkflow() {
     if (isRunning) return;
@@ -411,6 +429,11 @@ export default function WorkflowPage() {
           onAddHttp={() => handleAddNode('http', 'HTTP Request')}
           onAddDebug={() => handleAddNode('debug', 'Debug Output')}
           onAddIf={() => handleAddNode('if', 'IF Condition')}
+          onAddAi={()=> handleAddNode('ai', 'AI Generation')}
+          onAddLoop={()=> handleAddNode('loop', 'Loop')}
+          onAddLoopEnd={() => handleAddNode('loopEnd', 'Loop End')}
+          onAddMerge={()=> handleAddNode('merge', 'Merge')}
+          onAddSwitch={()=> handleAddNode('switch', 'Switch')}
         />
       </div>
 
@@ -419,6 +442,7 @@ export default function WorkflowPage() {
         selectedNode={selectedNode}
         onLabelChange={handleLabelChange}
         onDelete={handleDeleteNode}
+        onDataChange={handleNodeDataChange}
       />
 
       {/* EXECUTION HISTORY */}

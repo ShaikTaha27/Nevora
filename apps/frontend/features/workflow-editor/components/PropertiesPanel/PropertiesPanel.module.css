@@ -37,9 +37,7 @@
   transition: transform 500ms ease;
 }
 
-.inspector:hover .toggleIcon {
-  transform: rotate(90deg);
-}
+
 
 /* Main panel */
 
@@ -61,12 +59,13 @@
     visibility 300ms ease-out;
 }
 
-.inspector:hover .panel,
-.inspector:focus-within .panel {
+.open {
   visibility: visible;
   transform: translateX(0);
   opacity: 1;
 }
+
+
 
 /* Header */
 

@@ -1,11 +1,24 @@
 .palette {
   position: absolute;
-  top: 5rem;
+  top: 1rem;
   left: 1rem;
   z-index: 50;
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
+}
+
+.panel {
+  position: absolute;
+  left: 3rem;
+  top: 0;
+}
+
+.hoverTrigger {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: fit-content;
 }
 
 /* Toggle */

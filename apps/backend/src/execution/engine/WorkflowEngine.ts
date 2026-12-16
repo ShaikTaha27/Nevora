@@ -1,16 +1,18 @@
 
 import { WorkflowGraph } from '../types/workflow-graph';
 import { GraphUtils } from './GraphUtils';
-import { executorRegistry } from '../registry/executor-registry';
 import { ExecutionContext } from './ExecutionContext';
 import { ExecutionNodeStore } from '../ExecutionNodeStore';
 import { ExecutionStatus } from '../types/execution-status';
+import { NodeExecutor } from './NodeExecutor';
 
 export class WorkflowEngine {
   constructor(
     private readonly graph: WorkflowGraph,
     private readonly nodeStore: ExecutionNodeStore,
     private readonly executionId: string,
+    private readonly executorRegistry: Record<string, NodeExecutor>,
+
   ) {}
 
   async execute(input?: unknown) {
@@ -170,7 +172,7 @@ export class WorkflowEngine {
         batch.map(async node => {
           context.throwIfCancelled();
 
-          const executor = executorRegistry[node.type];
+          const executor = this.executorRegistry[node.type];
 
           if (!executor) {
             throw new Error(

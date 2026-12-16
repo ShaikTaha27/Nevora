@@ -8,6 +8,11 @@ interface NodePaletteProps {
   onAddHttp: () => void;
   onAddDebug: () => void;
   onAddIf: () => void;
+  onAddAi: () => void;
+  onAddLoop: ()=> void;
+  onAddLoopEnd: ()=> void;
+  onAddMerge: ()=> void;
+  onAddSwitch: ()=> void;
 }
 
 export function NodePalette({
@@ -15,6 +20,11 @@ export function NodePalette({
   onAddHttp,
   onAddDebug,
   onAddIf,
+  onAddAi,
+  onAddLoop,
+  onAddLoopEnd,
+  onAddMerge,
+  onAddSwitch
 }: NodePaletteProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -65,6 +75,46 @@ export function NodePalette({
       color: 'violet',
       action: onAddIf,
     },
+
+    {
+      name: 'AI Generation',
+      description: 'Generate responses with AI',
+      icon: '✧',
+      color: 'sky',
+      action: onAddAi,
+    },
+
+    {
+      name: 'Loop',
+      description: 'Iterate over array items',
+      icon: '↻',
+      color: 'violet',
+      action: onAddLoop,
+    },
+
+    {
+      name: 'Loop End',
+      description: 'Marks the end of a loop iteration',
+      icon: '↩',
+      color: 'violet',
+      action: onAddLoopEnd,
+    },
+
+    {
+      name: 'Merge',
+      description: 'Combine data from multiple branches',
+      icon: '⑂',
+      color: 'emerald',
+      action: onAddMerge,
+    },
+
+    {
+      name: 'Switch',
+      description: 'Route data through multiple cases',
+      icon: '⑂',
+      color: 'amber',
+      action: onAddSwitch,
+    },
   ];
 
   const colorStyles: Record<string, string> = {
@@ -75,11 +125,12 @@ export function NodePalette({
   };
 
   return (
-    <aside
-      className={styles.palette}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
+    <aside className={styles.palette}>
+      <div
+        className={styles.hoverTrigger}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
       <button
         type="button"
         aria-label="Open node library"
@@ -101,7 +152,7 @@ export function NodePalette({
             <h2 className={styles.title}>Node Library</h2>
           </div>
 
-          <span className={styles.count}>04</span>
+          <span className={styles.count}>09</span>
         </div>
 
         <div className={styles.nodesSection}>
@@ -141,6 +192,7 @@ export function NodePalette({
         <div className={styles.footer}>
           <span>Workflow components</span>
         </div>
+      </div>
       </div>
     </aside>
   );

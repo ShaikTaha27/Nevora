@@ -8,6 +8,8 @@ import { WorkflowEngine } from './engine/WorkflowEngine';
 import { PrismaExecutionNodeStore } from './engine/PrismaExecutionNodeStore';
 import { ExecutionStatus } from './types/execution-status';
 import { serializeExecutionValue } from './utils/serialize-execution-value';
+import { AiService } from 'src/ai/ai.service';
+import { executorRegistry } from './registry/executor-registry';
 
 interface ExecutionJob {
   workflowId: string;
@@ -21,6 +23,7 @@ export class ExecutionProcessor extends WorkerHost {
     private readonly prisma: PrismaService,
     private readonly graphLoader: WorkflowGraphLoader,
     private readonly nodeStore: PrismaExecutionNodeStore,
+    private readonly aiService: AiService,
   ) {
     super();
   }
@@ -54,6 +57,7 @@ export class ExecutionProcessor extends WorkerHost {
         graph,
         this.nodeStore,
         executionId,
+        executorRegistry(this.aiService)
       );
 
       const context = await engine.execute(input);

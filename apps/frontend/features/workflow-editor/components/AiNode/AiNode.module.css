@@ -1,0 +1,120 @@
+.node {
+  position: relative;
+  min-width: 220px;
+  overflow: visible;
+
+  background: #14171b;
+  border: 1px solid #303640;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.node:hover {
+  border-color: #526b91;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+
+  padding: 0.75rem 0.9rem;
+
+  border-bottom: 1px solid #262c34;
+}
+
+.icon {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: #8db8f0;
+  background: #1d2837;
+  border: 1px solid #304762;
+  border-radius: 7px;
+}
+
+.heading {
+  color: #d9dde4;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+}
+
+.subtitle {
+  margin-top: 3px;
+  color: #858e9c;
+  font-size: 11px;
+}
+
+.badge {
+  margin-left: auto;
+  padding: 3px 7px;
+
+  color: #9fc5f5;
+  background: #1d2837;
+  border: 1px solid #304762;
+  border-radius: 4px;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* Content */
+
+.content {
+  padding: 0.9rem;
+}
+
+.label {
+  color: #e3e7ed;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.description {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  margin-top: 0.55rem;
+}
+
+.requestBadge {
+  padding: 3px 6px;
+
+  color: #9fc5f5;
+  background: #1d2837;
+  border: 1px solid #304762;
+  border-radius: 4px;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.hint {
+  color: #858e9c;
+  font-size: 10px;
+}
+
+/* React Flow Handles */
+
+.handle {
+  width: 10px !important;
+  height: 10px !important;
+
+  background: #7299c9 !important;
+  border: 2px solid #14171b !important;
+}

@@ -4,9 +4,7 @@
   top: 80px;
   right: 16px;
 
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  
 }
 
 /* Toggle button */
@@ -71,11 +69,29 @@
     opacity 300ms ease-out;
 }
 
-.historyContainer:hover .historyPanel,
-.historyContainer:focus-within .historyPanel {
+.hoverTrigger {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+}
+
+.historyPanel {
+  position: absolute;
+  right: 3rem;
+  top: 0;
+}
+
+.panelOpen {
   transform: translateX(0);
   opacity: 1;
   pointer-events: auto;
+}
+
+.panelClosed {
+  transform: translateX(8px);
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Header */

@@ -6,8 +6,10 @@ import { SwitchExecutor } from "../executors/SwitchExecutor";
 import { LoopExecutor } from '../executors/LoopExecutor';
 import { LoopEndExecutor } from '../executors/LoopEndExecutor';
 import { MergeExecutor } from "../executors/MeregeExecutor";
+import { AiExecutor } from "../executors/AiExecutor";
+import { AiService } from "src/ai/ai.service";
 
-export const executorRegistry = {
+export const executorRegistry = (aiService: AiService) => ({
     trigger: new TriggerExecutor(),
     http: new HttpExecutor(),
     debug: new DebugExecutor(),
@@ -16,4 +18,5 @@ export const executorRegistry = {
     loop: new LoopExecutor(),
     loopEnd: new LoopEndExecutor(),
     merge: new MergeExecutor(),
-}
+    ai: new AiExecutor(aiService)
+});

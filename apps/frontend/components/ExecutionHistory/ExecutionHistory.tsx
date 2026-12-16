@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { getExecutions } from '@/features/execution/api';
 import { Execution } from '@/types/execution';
 
@@ -19,6 +19,25 @@ export function ExecutionHistory({
 }: ExecutionHistoryProps) {
   const [executions, setExecutions] = useState<Execution[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
+
+const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+const handleMouseEnter = () => {
+  if (hoverTimer.current) clearTimeout(hoverTimer.current);
+
+  hoverTimer.current = setTimeout(() => {
+    setIsOpen(true);
+  }, 300);
+};
+
+const handleMouseLeave = () => {
+  if (hoverTimer.current) clearTimeout(hoverTimer.current);
+
+  hoverTimer.current = setTimeout(() => {
+    setIsOpen(false);
+  }, 400);
+};
 
   useEffect(() => {
     let active = true;
@@ -68,6 +87,11 @@ export function ExecutionHistory({
 
   return (
     <aside className={styles.historyContainer}>
+      <div
+        className={styles.hoverTrigger}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
       {/* Always-visible history button */}
       <button
         type="button"
@@ -90,7 +114,11 @@ export function ExecutionHistory({
       </button>
 
       {/* Hover panel */}
-      <div className={styles.historyPanel}>
+      <div
+        className={`${styles.historyPanel} ${
+          isOpen ? styles.panelOpen : styles.panelClosed
+        }`}
+      >
         {/* Header */}
         <div className={styles.panelHeader}>
           <div>
@@ -221,6 +249,7 @@ export function ExecutionHistory({
             Records
           </span>
         </div>
+      </div>
       </div>
     </aside>
   );

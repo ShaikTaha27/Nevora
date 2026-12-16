@@ -9,6 +9,7 @@ interface PropertiesPanelProps {
   selectedNode: Node | null;
   onLabelChange: (newLabel: string) => void;
   onDelete: () => void;
+  onDataChange: (data: Record<string, any>) => void;
 }
 
 const nodeStyles: Record<
@@ -49,19 +50,36 @@ const nodeStyles: Record<
     description: 'Conditional branching',
     icon: '⑂',
   },
+
+  ai: {
+  color: styles.skyText,
+  background: styles.skyBackground,
+  border: styles.skyBorder,
+  description: 'LLM-powered generation',
+  icon: '✧',
+},
 };
 
 export function PropertiesPanel({
   selectedNode,
   onLabelChange,
   onDelete,
+  onDataChange,
 }: PropertiesPanelProps) {
+  const [isOpen, setIsOpen] = useState(false);
   const [label, setLabel] = useState('');
   const [url, setUrl] = useState('');
   const [key, setKey] = useState('');
   const [expression, setExpression] = useState('');
   const [method, setMethod] = useState('GET');
   const [equals, setEquals] = useState('');
+  const [prompt, setPrompt] = useState('');
+  const [systemPrompt, setSystemPrompt] = useState('');
+  const [temperature, setTemperature] = useState(0.7);
+  const [maxTokens, setMaxTokens] = useState(1000);
+  const [switchCases, setSwitchCases] = useState< { value: string; handle: string }[]>([]);
+  const [defaultHandle, setDefaultHandle] = useState('default');
+  
 
   useEffect(() => {
     setLabel(selectedNode?.data.label ?? '');
@@ -70,7 +88,26 @@ export function PropertiesPanel({
     setExpression(selectedNode?.data.expression ?? '');
     setMethod(selectedNode?.data.method ?? 'GET');
     setKey(selectedNode?.data.key ?? '');
+    setPrompt(selectedNode?.data.prompt?? '');
+    setSystemPrompt(selectedNode?.data.systemPrompt ?? '');
+    setTemperature(selectedNode?.data.temperature ?? 0.7);
+    setMaxTokens(selectedNode?.data.maxTokens ?? 1000);
+    setSwitchCases(selectedNode?.data.cases ?? []);
+    setDefaultHandle(selectedNode?.data.defaultHandle ?? 'default');
   }, [selectedNode]);
+
+  function addSwitchCase() {
+  const nextCase = {
+    value: '',
+    handle: `case-${switchCases.length + 1}`,
+  };
+
+  const updatedCases = [...switchCases, nextCase];
+
+  setSwitchCases(updatedCases);
+  updateNodeData(selectedNode!.id, { cases: updatedCases });
+  onDataChange({ cases: updatedCases });
+}
 
   const style =
     nodeStyles[selectedNode?.type ?? ''] ?? nodeStyles.trigger;
@@ -79,6 +116,7 @@ export function PropertiesPanel({
     <aside className={styles.inspector}>
       <button
         type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Open node inspector"
         title="Node Inspector"
         className={styles.toggle}
@@ -99,7 +137,7 @@ export function PropertiesPanel({
         </svg>
       </button>
 
-      <div className={styles.panel}>
+      <div className={`${styles.panel} ${isOpen ? styles.open : ''}`}>
         <div className={styles.header}>
           <div>
             <div className={styles.brand}>NEVORA</div>
@@ -234,6 +272,69 @@ export function PropertiesPanel({
                 </section>
               )}
 
+              {/* AI */}
+              {selectedNode.type === 'ai' && (
+                <section className={styles.configurationSection}>
+                  <h3 className={styles.sectionTitle}>AI CONFIGURATION</h3>
+
+                  <label className={styles.label}>SYSTEM PROMPT</label>
+                  <textarea
+                    value={systemPrompt}
+                    onChange={(e) => setSystemPrompt(e.target.value)}
+                    onBlur={async () => {
+                      await updateNodeData(selectedNode.id, { systemPrompt });
+                    }}
+                    placeholder="You are a helpful assistant..."
+                    className={styles.input}
+                    rows={4}
+                  />
+
+                  <div className={styles.fieldGroup}>
+                    <label className={styles.label}>USER PROMPT</label>
+                    <textarea
+                      value={prompt}
+                      onChange={(e) => setPrompt(e.target.value)}
+                      onBlur={async () => {
+                        await updateNodeData(selectedNode.id, { prompt });
+                      }}
+                      placeholder="Summarize this data: {{http.data}}"
+                      className={styles.input}
+                      rows={5}
+                    />
+                  </div>
+
+                  <div className={styles.fieldGroup}>
+                    <label className={styles.label}>TEMPERATURE</label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="2"
+                      step="0.1"
+                      value={temperature}
+                      onChange={(e) => setTemperature(Number(e.target.value))}
+                      onBlur={async () => {
+                        await updateNodeData(selectedNode.id, { temperature });
+                      }}
+                      className={styles.input}
+                    />
+                  </div>
+
+                  <div className={styles.fieldGroup}>
+                    <label className={styles.label}>MAX TOKENS</label>
+                    <input
+                      type="number"
+                      min="1"
+                      value={maxTokens}
+                      onChange={(e) => setMaxTokens(Number(e.target.value))}
+                      onBlur={async () => {
+                        await updateNodeData(selectedNode.id, { maxTokens });
+                      }}
+                      className={styles.input}
+                    />
+                  </div>
+                </section>
+              )}
+
               {/* Debug */}
               {selectedNode.type === 'debug' && (
                 <section className={styles.configurationSection}>
@@ -314,6 +415,36 @@ export function PropertiesPanel({
               )}
             </div>
 
+              {/* SWITCH */}
+              {selectedNode.type === 'switch' && (
+                <section className={styles.configurationSection}>
+                  <h3 className={styles.sectionTitle}>
+                    SWITCH CONFIGURATION
+                  </h3>
+
+                  <label className={styles.label}>EXPRESSION</label>
+
+                  <input
+                    type="text"
+                    value={expression}
+                    onChange={(e) => setExpression(e.target.value)}
+                    onBlur={async () => {
+                      await updateNodeData(selectedNode.id, { expression });
+                    }}
+                    placeholder="{{trigger.input.body.status}}"
+                    className={styles.input}
+                  />
+
+                  <button
+                    type="button"
+                    onClick={addSwitchCase}
+                    className={styles.input}
+                  >
+                    + Add Case
+                  </button>
+                </section>
+              )}
+
             <div className={styles.footer}>
               <button
                 type="button"
@@ -323,6 +454,68 @@ export function PropertiesPanel({
                 <span>⌫</span>
                 Delete Node
               </button>
+
+              {switchCases.map((item, index) => (
+                <div key={item.handle} className={styles.fieldGroup}>
+                  <label className={styles.label}>CASE {index + 1} VALUE</label>
+
+                  <input
+                    type="text"
+                    value={item.value}
+                    onChange={(e) => {
+                      const updatedCases = [...switchCases];
+                      updatedCases[index].value = e.target.value;
+                      setSwitchCases(updatedCases);
+                    }}
+                    onBlur={async () => {
+                      await updateNodeData(selectedNode.id, {
+                        cases: switchCases,
+                      });
+                      onDataChange({ cases: switchCases });
+                    }}
+                    placeholder="Expected value"
+                    className={styles.input}
+                  />
+
+                  <label className={styles.label}>OUTPUT HANDLE</label>
+
+                  <input
+                    type="text"
+                    value={item.handle}
+                    onChange={(e) => {
+                      const updatedCases = [...switchCases];
+                      updatedCases[index].handle = e.target.value;
+                      setSwitchCases(updatedCases);
+                    }}
+                    onBlur={async () => {
+                      await updateNodeData(selectedNode.id, {
+                        cases: switchCases,
+                      });
+                      onDataChange({ cases: switchCases });
+                    }}
+                    className={styles.input}
+                  />
+                </div>
+              ))}
+
+              <div className={styles.fieldGroup}>
+                <label className={styles.label}>DEFAULT OUTPUT HANDLE</label>
+
+                <input
+                  type="text"
+                  value={defaultHandle}
+                  onChange={(e) => setDefaultHandle(e.target.value)}
+                  onBlur={async () => {
+                    await updateNodeData(selectedNode.id, { defaultHandle });
+                    onDataChange({ defaultHandle });
+                  }}
+                  className={styles.input}
+                />
+
+                <p className={styles.fieldHint}>
+                  Used when no case matches the expression.
+                </p>
+              </div>
 
               <p className={styles.footerHint}>
                 Changes save when you leave a field.

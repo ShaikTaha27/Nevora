@@ -38,6 +38,11 @@ export function updateNodeData(nodeId: string, data:{
     expression?: string
     method?: string,
     equals?: unknown;
+    prompt?: string;
+    systemPrompt?: string;
+    temperature?: number;
+    maxTokens?: number;
+    cases?: { value: unknown; handle: string }[];defaultHandle?: string;
 }){
     return api.patch(`/workflow-nodes/${nodeId}/data`,
         data

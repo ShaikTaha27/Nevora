@@ -1,4 +1,4 @@
-import { IsOptional, IsString } from 'class-validator';
+import { IsOptional, IsString, IsNumber, IsArray} from 'class-validator';
 
 export class UpdateNodeDataDto {
   @IsOptional()
@@ -20,6 +20,30 @@ export class UpdateNodeDataDto {
   @IsOptional()
   @IsString()
   method?: string;
+
+    @IsOptional()
+  @IsString()
+  prompt?: string;
+
+  @IsOptional()
+  @IsString()
+  systemPrompt?: string;
+
+  @IsOptional()
+  @IsNumber()
+  temperature?: number;
+
+  @IsOptional()
+  @IsNumber()
+  maxTokens?: number;
+
+    @IsOptional()
+  @IsArray()
+  cases?: { value: unknown; handle: string }[];
+
+  @IsOptional()
+  @IsString()
+  defaultHandle?: string;
 
  
 }
