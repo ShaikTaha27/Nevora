@@ -306,7 +306,7 @@ Make sure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Tajammul27/Nevora.git
+git clone https://github.com/ShaikTaha27/Nevora.git
 
 cd Nevora
 ```
@@ -414,12 +414,11 @@ Python and FastAPI provide an independent environment for LLM integration, agent
 
 ## Author
 
-**Tajammul**
+**Taha**
 
 Software Engineering | Backend Development | Applied AI
 
-GitHub: [Tajammul27](https://github.com/Tajammul27)
-
+GitHub: [ShaikTaha27](https://github.com/ShaikTaha27)
 ---
 
 *Nevora is an independently developed engineering project exploring visual workflow automation, distributed execution, and applied AI.*
